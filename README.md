@@ -54,7 +54,7 @@ latexmk -xelatex main.tex
 2. 🧾 Em [`sections/resumo.tex`](sections/resumo.tex): ajuste `\PrimeiroTrabalho` — os anos de experiência são calculados a partir dessa data.
 3. 📝 Substitua os textos de exemplo (`Descreva`, `Nome do Curso`, `Empresa`) nas demais seções.
 4. 🎯 Comente ou reordene os `\input{...}` em [`main.tex`](main.tex) para incluir apenas as seções desejadas (por exemplo, remover a pretensão salarial).
-5. 🌈 Para trocar a cor de destaque, edite `\definecolor{blue}` em [`curriculum-vitae.sty`](curriculum-vitae.sty).
+5. 🎨 Para trocar a cor de destaque, edite `\definecolor{blue}` em [`curriculum-vitae.sty`](curriculum-vitae.sty).
 
 ## 📜 Licença
 
