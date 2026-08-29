@@ -1,0 +1,212 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{curriculum-vitae}
+
+% ============================================================
+% Pacotes
+% ============================================================
+%\RequirePackage[brazilian]{babel}
+
+\RequirePackage{xstring}
+\RequirePackage{xifthen}
+
+\RequirePackage{fontawesome5}
+\RequirePackage{moresize}
+\RequirePackage{fontspec}
+
+\RequirePackage{xcolor}
+\RequirePackage{geometry}
+
+\RequirePackage{fancyhdr}
+\RequirePackage{lastpage}
+
+\RequirePackage{setspace}
+\RequirePackage[none]{hyphenat}
+
+\RequirePackage{titlesec}
+
+\RequirePackage{enumitem}
+
+% ============================================================
+% Cores
+% ============================================================
+\definecolor{blue}{RGB}{10,102,194}
+\definecolor{black}{RGB}{23,23,23}
+\definecolor{gray}{RGB}{65,66,76}
+% ============================================================
+% Links
+% ============================================================
+\RequirePackage[
+    pdfusetitle,
+    hidelinks,
+    pdfborder={0 0 0},
+    colorlinks=true,
+    linkcolor=black,
+    anchorcolor=black,
+    menucolor=black,
+    urlcolor=black
+]{hyperref}
+
+% ============================================================
+% Página
+% ============================================================
+\geometry{
+    a4paper,
+    top=1.4cm,
+    bottom=1.4cm,
+    left=1cm,
+    right=1cm
+}
+
+% ============================================================
+% Fontes
+% ============================================================
+% Fonte principal
+\setmainfont{Museo Sans}[
+    Path=./fonts/,
+    Extension=.otf,
+    UprightFont=*-100,
+    BoldFont=*-500
+]
+% Fonte para títulos
+\newfontfamily\titlefont{BebasKai}[
+    Path=./fonts/,
+    Extension=.otf,
+    UprightFont=*-Regular
+]
+
+% ============================================================
+% Estilo da página
+% ============================================================
+\pagestyle{fancy}
+
+\fancyhf{}
+
+\fancyfoot[R]{%
+    \footnotesize
+    \thepage\ de\ \pageref*{LastPage}%
+}
+
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% ============================================================
+% Funções auxiliares
+% ============================================================
+\def\hrulefill{\leavevmode\leaders\hrule height 1.4pt\hfill\kern\z@}
+\newcommand\tab[1][.9cm]{\hspace*{#1}}
+\newcommand{\cvEspaco}{\quad\textcolor{blue}{|}\quad}
+
+\newcommand{\cvIdade}[1]{%
+    \StrBefore{#1}{-}[\cvAnoNasc]%
+    \StrBetween[1,1]{#1}{-}{-}[\cvMesNasc]%
+    \StrBehind{#1}{-}[\cvDiaNasc]%
+    \the\numexpr
+        \year-\cvAnoNasc
+        - \ifnum\month<\cvMesNasc 1\else
+            \ifnum\month=\cvMesNasc
+                \ifnum\day<\cvDiaNasc 1\else0\fi
+            \else0\fi
+          \fi
+    \relax
+}
+
+\newcommand{\cvAnosExperiencia}[1]{%
+    \StrBefore{#1}{-}[\cvAnoTrabalho]%
+    \StrBetween[1,1]{#1}{-}{-}[\cvMesTrabalho]%
+    \StrBehind{#1}{-}[\cvDiaTrabalho]%
+    \the\numexpr
+        \year-\cvAnoTrabalho
+        - \ifnum\month<\cvMesTrabalho 1\else
+            \ifnum\month=\cvMesTrabalho
+                \ifnum\day<\cvDiaTrabalho 1\else0\fi
+            \else0\fi
+          \fi
+    \relax
+}
+
+% ============================================================
+% TIPOGRAFIA DO CURRÍCULO
+% ============================================================
+% Nome
+\newcommand{\cvNome}[1]{%
+    {
+        \titlefont
+        \fontsize{27}{30}
+        \selectfont
+        #1
+    }%
+}
+% cargo
+\newcommand{\cvCargo}[1]{%
+    {
+        \titlefont
+        \fontsize{27}{30}
+        \selectfont
+        \color{blue}
+        #1
+    }%
+}
+% Texto normal
+\newcommand{\cvTexto}[1]{%
+    {
+        \fontsize{10}{13}
+        \selectfont
+        #1
+    }%
+}
+% Icone
+\newcommand{\cvIcone}[1]{%
+    {   
+        \fontsize{10}{13}
+        \selectfont
+        \color{blue}
+        \makebox[0.15cm][c]{#1}
+    }%
+}
+% Lista
+\setlist[itemize]{                                      
+    label={}
+}
+% Espaçamento entre linhas da tabela
+\renewcommand{\arraystretch}{1.2}
+
+\setlist[itemize]{
+    leftmargin=1.8cm,
+    itemsep=0pt,
+    parsep=0pt,
+    topsep=0pt
+}
+
+% ============================================================
+% Seções
+% ============================================================
+\newcommand{\cvSectionFormat}[1]{%
+    \StrLeft{#1}{1}[\primeiro]%
+    \StrGobbleLeft{#1}{1}[\resto]%
+    {%
+        \titlefont
+        \color{blue}%
+        {\fontsize{20}{24}\selectfont\primeiro}%
+        {\fontsize{15}{19}\selectfont\resto}%
+        \hspace{0.2cm}%
+        \hrulefill
+    }%
+}
+
+\titleformat{name=\section,numberless}
+    {\normalfont}
+    {}
+    {0pt}
+    {\cvSectionFormat}
+
+
+\titleformat{\subsection}
+    {\normalfont\bfseries}
+    {}
+    {0pt}
+    {}
+
+\titlespacing*{\subsection}
+    {1cm}   % recuo
+    {0.1cm}   % espaço antes
+    {0.1cm}   % espaço depois
